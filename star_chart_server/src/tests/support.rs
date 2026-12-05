@@ -20,7 +20,7 @@ use crate::{
     auth::{
         jwt_token::{JwtKeys, create_jwt},
         password::hash_password,
-        rate_limit::{LoginLimits, RateLimiter},
+        rate_limit::{ClientIpSource, LoginLimits, RateLimiter},
     },
     database::StarChartDb,
 };
@@ -61,6 +61,7 @@ impl TestServer {
             admin_hash: hash_password(ADMIN_CODE).unwrap(),
             hash_limit: Semaphore::new(1),
             login_limits,
+            client_ip_source: ClientIpSource::LocalProxy,
             shutdown,
         });
 

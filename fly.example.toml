@@ -1,0 +1,32 @@
+# Fly.io settings for the server. See docs/deployment-fly.md.
+#
+# Copy this file to fly.toml (which git ignores) and set `app` to your own name:
+#   cp fly.example.toml fly.toml
+# App names are shared by everyone on Fly, can only use lowercase letters, numbers
+# and dashes, and the server will be at https://<app>.fly.dev.
+app = "starchart-change-me"
+primary_region = "lhr" # London
+
+# Secrets (JWT_SECRET, ADMIN_PASSWORD) are set with `fly secrets set`, never here
+[env]
+  BIND_ADDR = "0.0.0.0:8080"
+  TRUST_FLY_CLIENT_IP = "true"
+  LOG_TO_STDOUT = "true"
+
+# The persistent disk. The server runs in /data, so app.db survives deploys and restarts.
+[mounts]
+  source = "starchart_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Exactly one machine, always on. SQLite and live updates only work on a single
+  # machine, and a stopped machine would make the first teacher of the day wait.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

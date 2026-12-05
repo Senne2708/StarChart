@@ -1,4 +1,4 @@
-use std::sync::Arc;
+use std::{sync::Arc, time::Duration};
 
 use axum::{
     Extension,
@@ -9,7 +9,10 @@ use axum::{
     http::StatusCode,
     response::Response,
 };
-use tokio::sync::broadcast::error::RecvError;
+use tokio::{
+    sync::broadcast::error::RecvError,
+    time::{Instant, MissedTickBehavior, interval_at},
+};
 
 use crate::{
     AppState,
@@ -62,9 +65,18 @@ pub fn send_broadcast(msg: ServerMsgType, state: &AppState) {
     let _ = state.tx.send(ServerMsg { id: None, msg });
 }
 
+/// How often each open WebSocket is pinged. Proxies such as Fly.io's may close a
+/// connection that's quiet for too long, and a classroom app can sit idle for a
+/// whole lesson. Clients answer pings by themselves (tungstenite does it for the app).
+const PING_INTERVAL: Duration = Duration::from_secs(30);
+
 async fn handle_socket(mut socket: WebSocket, state: Arc<AppState>, session: Session) {
     let mut rx = state.tx.subscribe();
     let mut shutdown = state.shutdown.clone();
+
+    // The first ping goes out one interval after connecting, not straight away
+    let mut ping = interval_at(Instant::now() + PING_INTERVAL, PING_INTERVAL);
+    ping.set_missed_tick_behavior(MissedTickBehavior::Delay);
 
     loop {
         tokio::select! {
@@ -112,6 +124,12 @@ async fn handle_socket(mut socket: WebSocket, state: Arc<AppState>, session: Ses
                         }
                     }
                     Err(RecvError::Closed) => break,
+                }
+            }
+
+            _ = ping.tick() => {
+                if socket.send(Message::Ping(Default::default())).await.is_err() {
+                    break;
                 }
             }
 

@@ -24,5 +24,8 @@ Roughly in the order to do them.
 - [ ] Replace the Tauri template names (`productName`, `identifier`, Cargo `description` and `authors`).
 
 ## Deployment
-See [deployment.md](deployment.md). No code changes are needed: systemd's `WorkingDirectory` sets where the database and logs go, and Caddy handles TLS.
-- [ ] Set up the VPS, Caddy, the systemd service and nightly backups.
+Two options: Fly.io ([deployment-fly.md](deployment-fly.md)) or a VPS with Caddy ([deployment.md](deployment.md)).
+- [x] Make the server runnable on Fly.io: `BIND_ADDR`, `TRUST_FLY_CLIENT_IP`, `LOG_TO_STDOUT`, WebSocket pings, `Dockerfile` and `fly.toml`.
+- [x] Build the server address into the desktop app (`STAR_CHART_SERVER` at build time).
+- [ ] Deploy to Fly.io, and test a full lesson's worth of use (including an idle connection staying open).
+- [ ] Practise restoring a backup.

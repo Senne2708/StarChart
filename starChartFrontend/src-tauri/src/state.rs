@@ -6,7 +6,13 @@ use crate::{
     server::ServerConnection,
 };
 
-const DEFAULT_SERVER_URL: &str = "http://127.0.0.1:3000";
+/// The server address built into the app: `STAR_CHART_SERVER` as it was when the app
+/// was built, e.g. `STAR_CHART_SERVER=https://starchart.fly.dev npm run tauri build`.
+/// Without it, the server on this computer, for development.
+const DEFAULT_SERVER_URL: &str = match option_env!("STAR_CHART_SERVER") {
+    Some(url) => url,
+    None => "http://127.0.0.1:3000",
+};
 
 /// Everything the app keeps between commands. Tauri holds the one copy (see `lib.rs`)
 /// and hands it to any command that asks for `State<'_, AppState>`.
@@ -18,10 +24,14 @@ pub struct AppState {
 }
 
 impl AppState {
-    /// Uses `STAR_CHART_SERVER` as the server address if it's set, e.g. `https://stars.example.org`
+    /// Uses the address built into the app (see `DEFAULT_SERVER_URL`). Setting
+    /// `STAR_CHART_SERVER` when the app starts overrides it, e.g. for testing.
     pub fn from_env() -> Self {
         let server_url = std::env::var("STAR_CHART_SERVER")
-            .unwrap_or_else(|_| DEFAULT_SERVER_URL.to_string());
+            .unwrap_or_else(|_| DEFAULT_SERVER_URL.to_string())
+            // So `https://example.org/` doesn't become `wss://example.org//ws`
+            .trim_end_matches('/')
+            .to_string();
 
         Self {
             server_url,

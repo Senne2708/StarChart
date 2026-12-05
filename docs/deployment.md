@@ -1,6 +1,6 @@
 # Deployment
 
-How to run the server on a small Linux VPS with HTTPS.
+How to run the server on a small Linux VPS with HTTPS. For Fly.io instead, see [deployment-fly.md](deployment-fly.md).
 Every name, domain and address below is a placeholder: replace `starchart.example.com` with your own domain.
 
 > **Never commit secrets.** The JWT secret, the admin code, the database and its backups only ever live on the server. `.gitignore` already excludes `*.db`, `*.env` and `logs/`.
@@ -20,7 +20,7 @@ star_chart_server: run by systemd as its own user
 /var/lib/star-chart/app.db and logs/      /var/backups/star-chart/ (nightly copy)
 ```
 
-- The server only listens on `127.0.0.1:3000`, so the internet can't reach it except through Caddy.
+- The server only listens on `127.0.0.1:3000` (the default when `BIND_ADDR` isn't set), so the internet can't reach it except through Caddy.
 - Caddy handles HTTPS. The app connects to `https://starchart.example.com` and `wss://starchart.example.com/ws`.
 - You need a **VPS**. Shared or web hosting can't keep a program running with open WebSockets.
 
@@ -209,7 +209,24 @@ New migrations run when the server starts. Take a backup first if the update cha
 
 ## Pointing the app at the server
 
-Start the app with `STAR_CHART_SERVER=https://starchart.example.com`. The app's WebSocket library needs a TLS feature turned on for `wss://` first (see [todo.md](todo.md)).
+Build the app with the address built in. From `starChartFrontend/`:
+
+```bash
+STAR_CHART_SERVER=https://starchart.example.com npm run tauri build
+```
+
+Setting `STAR_CHART_SERVER` when the app starts overrides the built-in address, for testing. Release builds refuse plain `http://` except to localhost.
+
+## Server settings
+
+Besides the secrets, the server reads these environment variables. The defaults suit this VPS setup, so leave them unset here.
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `BIND_ADDR` | `127.0.0.1:3000` | The address to listen on |
+| `TRUST_FLY_CLIENT_IP` | `false` | Read the client's address from `Fly-Client-IP`. Only for Fly.io: elsewhere, clients could fake the header to dodge the rate limits. |
+| `LOG_TO_STDOUT` | `false` | Release builds log to stdout instead of `logs/` |
+| `RUST_LOG` | `info,tower_http=info` | Log level |
 
 ## Rate limits
 

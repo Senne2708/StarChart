@@ -8,5 +8,7 @@
 *.db-wal
 .env
 *.env
+# Your own Fly settings (app name). fly.example.toml is the committed template.
+fly.toml
 **/logs/
 .DS_Store

@@ -28,7 +28,7 @@ Both also return these errors for a bad request:
 
 **Rate limits** (defaults, set in `star_chart_server/src/main.rs`):
 
-- **Per client address:** 30 requests a minute, shared by both endpoints. It is checked before the body is read, so refused requests cost almost nothing. Behind a reverse proxy, the address comes from `X-Forwarded-For` (see [deployment.md](deployment.md)).
+- **Per client address:** 30 requests a minute, shared by both endpoints. It is checked before the body is read, so refused requests cost almost nothing. Behind a reverse proxy, the address comes from `X-Forwarded-For` (see [deployment.md](deployment.md)), or from `Fly-Client-IP` on Fly.io (see [deployment-fly.md](deployment-fly.md)).
 - **Wrong passwords, per username:** 5, then one more every 3 minutes. A correct login doesn't count. Once the limit is reached, `/login` returns `429` for that username even with the right password. Unknown usernames are limited the same way, so a `429` doesn't show whether a username exists.
 - **Wrong admin codes, for the whole server:** 5, then one more every 3 minutes. Once reached, `/create_login` returns `429` even with the right code.
 
@@ -98,6 +98,8 @@ A missing, malformed or expired token is rejected with `401` before the upgrade 
 > **Browser note:** the browser `WebSocket` constructor cannot set custom headers, so a browser client cannot authenticate against `/ws`. The desktop app connects from its Rust code (`src-tauri`), which can set the header, and passes the data on to the React UI.
 
 **Limits:** a single WebSocket message or frame can be at most 16 KiB. Only text frames are handled. Binary frames are ignored, and get no reply.
+
+**Keep-alive:** the server sends a WebSocket ping every 30 seconds, so proxies don't close a connection that's quiet for a whole lesson. Clients must answer with a pong; most WebSocket libraries, including tungstenite, do this automatically.
 
 ### Message envelope
 

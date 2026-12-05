@@ -11,11 +11,12 @@ use tokio::sync::{Semaphore, broadcast, watch};
 use crate::auth::auth_middleware::auth_middleware;
 use crate::auth::jwt_token::JwtKeys;
 use crate::auth::login::{create_login_handler, get_admin_hash, init_dummy_hash, login_handler};
-use crate::auth::rate_limit::{LoginLimits, RateLimiter, login_rate_limit};
+use crate::auth::rate_limit::{ClientIpSource, LoginLimits, RateLimiter, login_rate_limit};
 use crate::logging::init_tracing;
 use crate::messaging::websocket::websocket_handler;
 
 mod auth;
+mod config;
 mod database;
 mod logging;
 mod messaging;
@@ -29,6 +30,8 @@ struct AppState {
     admin_hash: String,
     hash_limit: Semaphore,
     login_limits: LoginLimits,
+    /// Where the rate limits find the client's address, see `client_ip`
+    client_ip_source: ClientIpSource,
     shutdown: watch::Receiver<()>,
 }
 
@@ -120,6 +123,7 @@ async fn main() {
         admin_code_failures: RateLimiter::new(MAX_FAILURES, FAILURE_WINDOW),
     };
     let (shutdown_tx, shutdown) = watch::channel(());
+    let client_ip_source = ClientIpSource::from_env();
 
     let state = Arc::new(AppState {
         db,
@@ -128,12 +132,15 @@ async fn main() {
         admin_hash,
         hash_limit,
         login_limits,
+        client_ip_source,
         shutdown,
     });
 
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
+    let bind_addr = config::bind_addr();
+    let listener = tokio::net::TcpListener::bind(bind_addr.as_str())
         .await
-        .expect("failed to bind 127.0.0.1:3000");
+        .unwrap_or_else(|e| panic!("failed to bind {bind_addr}: {e}"));
+    tracing::info!(?client_ip_source, "Listening on {bind_addr}");
 
     // `with_connect_info` gives handlers the client's address, which the rate limit needs.
     // Returning from main drops the log guard, which flushes the log file.
