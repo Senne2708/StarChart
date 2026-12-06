@@ -36,6 +36,7 @@ pub enum Subject {
     Ilp,
     Maths,
     English,
+    Science,
     Humanities,
     Citizenship,
     Vocational,
@@ -43,11 +44,12 @@ pub enum Subject {
 }
 
 impl Subject {
-    pub const ALL: [Subject; 8] = [
+    pub const ALL: [Subject; 9] = [
         Subject::Art,
         Subject::Ilp,
         Subject::Maths,
         Subject::English,
+        Subject::Science,
         Subject::Humanities,
         Subject::Citizenship,
         Subject::Vocational,
@@ -61,6 +63,7 @@ impl Subject {
             Subject::Ilp => "ILP",
             Subject::Maths => "Maths",
             Subject::English => "English",
+            Subject::Science => "Science",
             Subject::Humanities => "Humanities",
             Subject::Citizenship => "Citizenship",
             Subject::Vocational => "Vocational",

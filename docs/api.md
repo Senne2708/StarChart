@@ -197,7 +197,7 @@ Both directions use the same shape. A numeric `id` sits next to a `msg` object, 
 // Reply to get_students
 { "id": 1, "msg": { "type": "students", "data": [
   { "id": 1, "name": "Alex Smith", "ks": "ks3",
-    "balances": { "art": 2, "ilp": 0, "maths": 5, "english": 1,
+    "balances": { "art": 2, "ilp": 0, "maths": 5, "english": 1, "science": 0,
                   "humanities": 0, "citizenship": 3, "vocational": 0, "options": 1 },
     "earned_stars": 15 }
 ] } }
@@ -218,7 +218,7 @@ Both directions use the same shape. A numeric `id` sits next to a `msg` object, 
     "subject": "maths"
   },
   "student": { "id": 1, "name": "Alex Smith", "ks": "ks3",
-    "balances": { "art": 2, "ilp": 0, "maths": 7, "english": 1,
+    "balances": { "art": 2, "ilp": 0, "maths": 7, "english": 1, "science": 0,
                   "humanities": 0, "citizenship": 3, "vocational": 0, "options": 1 },
     "earned_stars": 17 }
 } } }
@@ -244,7 +244,7 @@ Both are worked out from the student's activities, not stored separately, so rem
 
 **Subject**
 
-The classes every student takes, the same for KS3 and KS4: `"art"`, `"ilp"`, `"maths"`, `"english"`, `"humanities"`, `"citizenship"`, `"vocational"`, `"options"`.
+The classes every student takes, the same for KS3 and KS4: `"art"`, `"ilp"`, `"maths"`, `"english"`, `"science"`, `"humanities"`, `"citizenship"`, `"vocational"`, `"options"`.
 
 **Teacher**
 

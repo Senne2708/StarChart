@@ -7,6 +7,7 @@ export type Subject =
   | "ilp"
   | "maths"
   | "english"
+  | "science"
   | "humanities"
   | "citizenship"
   | "vocational"

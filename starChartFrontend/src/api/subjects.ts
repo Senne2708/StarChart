@@ -6,6 +6,7 @@ export const SUBJECTS: { value: Subject; label: string }[] = [
   { value: "ilp", label: "ILP" },
   { value: "maths", label: "Maths" },
   { value: "english", label: "English" },
+  { value: "science", label: "Science" },
   { value: "humanities", label: "Humanities" },
   { value: "citizenship", label: "Citizenship" },
   { value: "vocational", label: "Vocational" },

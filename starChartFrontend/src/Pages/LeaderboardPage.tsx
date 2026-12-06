@@ -57,7 +57,7 @@ function LeaderboardPage() {
             </Group>
 
             {/* Stars left to spend in each class */}
-            <SimpleGrid cols={4} spacing="xs" verticalSpacing={2} mt="xs">
+            <SimpleGrid cols={3} spacing="xs" verticalSpacing={2} mt="xs">
               {SUBJECTS.map(({ value, label }) => {
                 const balance = student.balances[value] ?? 0;
                 return (

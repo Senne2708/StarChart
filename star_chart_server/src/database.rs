@@ -226,6 +226,24 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn every_class_can_be_stored() {
+        // The database only accepts the classes listed in the migrations, so this
+        // catches a class added to `Subject` without a migration
+        let (db, teacher_id, student_id) = seeded_db().await;
+        for subject in Subject::ALL {
+            db.activities
+                .create(star_change(student_id, teacher_id, 1, ActivityKind::Reward, subject))
+                .await
+                .unwrap_or_else(|e| panic!("couldn't store a {subject:?} activity: {e:?}"));
+        }
+
+        let student = student(&db, student_id).await;
+        assert!(student.balances.values().all(|&b| b == 1));
+        assert_eq!(student.balances[&Subject::Science], 1);
+        assert_eq!(student.earned_stars, Subject::ALL.len() as i64);
+    }
+
+    #[tokio::test]
     async fn cannot_spend_one_classes_stars_in_another() {
         let (db, teacher_id, student_id) = seeded_db().await;
         db.activities

@@ -30,7 +30,7 @@ fn add_activity(student_id: i64, star_diff: i64, kind: &str, subject: &str) -> V
 /// The balances of a student with no stars yet
 fn zero_balances() -> Value {
     json!({
-        "art": 0, "ilp": 0, "maths": 0, "english": 0,
+        "art": 0, "ilp": 0, "maths": 0, "english": 0, "science": 0,
         "humanities": 0, "citizenship": 0, "vocational": 0, "options": 0
     })
 }
