@@ -27,6 +27,15 @@ primary_region = "lhr" # London
   auto_start_machines = true
   min_machines_running = 1
 
+  # Every teacher keeps a WebSocket open, and Fly's default limit per machine is low
+  # enough that a busy school could hit it. These stop Fly's proxy refusing connections.
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 200
+    hard_limit = 250
+
+# 512 MB leaves room for password hashing (~19 MiB each), SQLite and open connections
+# when everyone logs in at the start of the day. 256 MB works but is tight.
 [[vm]]
   size = "shared-cpu-1x"
-  memory = "256mb"
+  memory = "512mb"

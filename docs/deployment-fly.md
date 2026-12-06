@@ -108,7 +108,15 @@ The repo has everything Fly needs:
 The database holds children's names and teachers' password hashes. Keep backups somewhere the school approves of.
 
 - **Automatic:** Fly snapshots the volume daily and keeps the snapshots for a few days. `fly volumes list` shows the volume id, and `fly volumes snapshots list <volume id>` lists the snapshots.
-- **Your own copy (weekly or so).** Don't copy `app.db` directly while the server is running: recent changes may still be in `app.db-wal`. Make a consistent copy with SQLite's online backup first:
+- **Check the automatic snapshots are on.** `fly volumes list` should show scheduled snapshots enabled. To keep them for two weeks instead of the default five days:
+  ```sh
+  fly volumes update <volume id> --scheduled-snapshots=true --snapshot-retention 14
+  ```
+- **Your own copy (weekly or so).** Run this from the repo root. It makes a consistent copy on the server, downloads it to `backups/` (which git ignores) and checks it opens:
+  ```sh
+  scripts/backup.sh starchart-yourschool
+  ```
+  Don't copy `app.db` directly while the server is running: recent changes may still be in `app.db-wal`. The script does the same as these manual steps:
   ```sh
   fly ssh console
   # on the server:

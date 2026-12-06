@@ -120,7 +120,7 @@ export default function App() {
     >
       <AppShell.Header bg="orange.9" withBorder={false}>
         <Group h="100%" px="md" align="center" justify="center" pos="relative">
-          <Title order={3} c="white">Star Chart 🌟</Title>
+          <Title order={3} c="white">School Star Chart 🌟</Title>
 
           <Box pos="absolute" right={16}>
             {username ? (

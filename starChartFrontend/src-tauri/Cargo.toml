@@ -1,7 +1,7 @@
 [package]
 name = "starchartfrontend"
 version = "0.1.0"
-description = "A Tauri App"
+description = "School Star Chart desktop app"
 authors = ["you"]
 edition = "2021"
 
