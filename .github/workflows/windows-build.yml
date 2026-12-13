@@ -1,0 +1,22 @@
+name: Windows build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: lts/* }
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        working-directory: starChartFrontend
+        env:
+          STAR_CHART_SERVER: ${{ secrets.STAR_CHART_SERVER }}
+        run: |
+          npm ci
+          npm run tauri build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          retention-days: 1
+          path: target/release/bundle/nsis/*.exe
