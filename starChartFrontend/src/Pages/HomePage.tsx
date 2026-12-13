@@ -5,16 +5,12 @@ import { useAtomValue } from "jotai";
 import { activityFeedAtom, usernameAtom, type FeedActivity } from "../atoms";
 import StarsModal from "../Modal/StarsModal";
 import ConfirmModal from "../Modal/ConfirmModal";
-import { subjectLabel } from "../api/subjects";
+import { subjectColor, subjectIcon, subjectLabel } from "../api/subjects";
 
-/** Shows the time for today's activities, and the date as well for older ones. */
 function formatTimestamp(timestamp: string): string {
   const date = new Date(timestamp);
   if (Number.isNaN(date.getTime())) return timestamp;
-
-  const time = date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  if (date.toDateString() === new Date().toDateString()) return time;
-  return `${date.toLocaleDateString([], { day: "numeric", month: "short" })}, ${time}`;
+  return date.toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
 }
 
 function formatStars(starDiff: number): string {
@@ -33,8 +29,8 @@ function HomePage() {
   return (
     <Stack h="100%">
       <Group justify="space-between">
-        <Title order={2} c="violet.9">🏠 Recent Activity</Title>
-        <Button color="violet" disabled={!username} onClick={() => setStarsOpen(true)}>
+        <Title order={2}>🏠 Recent Activity</Title>
+        <Button disabled={!username} onClick={() => setStarsOpen(true)}>
           ⭐ Give stars
         </Button>
       </Group>
@@ -53,11 +49,13 @@ function HomePage() {
                 <Group justify="space-between" mb="xs">
                   <Group gap="xs">
                     <Text fw={700} size="lg">🎓 {activity.studentName}</Text>
-                    <Badge color="blue" variant="light">📘 {subjectLabel(activity.subject)}</Badge>
+                    <Badge color={subjectColor(activity.subject)} variant="light">
+                      {subjectIcon(activity.subject)} {subjectLabel(activity.subject)}
+                    </Badge>
                   </Group>
                   <Group gap="xs">
                     <Badge
-                      color={cashedIn ? "orange" : activity.star_diff < 0 ? "red" : "violet"}
+                      color={cashedIn ? "teal" : activity.star_diff < 0 ? "red" : "yellow"}
                       size="lg"
                       variant="light"
                     >
@@ -80,7 +78,7 @@ function HomePage() {
                     <Text size="sm" c="dimmed">🧑‍🏫 Teacher: {activity.teacherName}</Text>
                     <Text size="sm" c="dimmed">⏰ Time: {formatTimestamp(activity.timestamp)}</Text>
                   </Stack>
-                  <Badge color={cashedIn ? "orange" : "green"} variant="outline">
+                  <Badge color={cashedIn ? "teal" : "gray"} variant="outline" tt="none">
                     {cashedIn ? "🎁 Cashed in: " : "📝 "}{activity.reward_description}
                   </Badge>
                 </Group>

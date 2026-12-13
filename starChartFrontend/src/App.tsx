@@ -116,18 +116,18 @@ export default function App() {
       header={{ height: 60 }}
       footer={{ height: 60 }}
       padding="md"
-      bg="gray.0"
+      bg="dark.8"
     >
-      <AppShell.Header bg="orange.9" withBorder={false}>
+      <AppShell.Header bg="dark.9" withBorder={false} style={{ borderBottom: "1px solid var(--mantine-color-dark-6)" }}>
         <Group h="100%" px="md" align="center" justify="center" pos="relative">
-          <Title order={3} c="white">School Star Chart 🌟</Title>
+          <Title order={3} c="yellow.4">School Star Chart 🌟</Title>
 
           <Box pos="absolute" right={16}>
             {username ? (
               <Menu position="bottom-end" shadow="md" width={160}>
                 <Menu.Target>
                   <UnstyledButton>
-                    <Badge color="white" c="orange.9" size="lg" variant="filled" style={{ cursor: "pointer" }}>
+                    <Badge color="dark.5" size="lg" variant="filled" tt="none" style={{ cursor: "pointer" }}>
                       🧑‍🏫 {username}
                     </Badge>
                   </UnstyledButton>
@@ -137,7 +137,7 @@ export default function App() {
                 </Menu.Dropdown>
               </Menu>
             ) : (
-              <Button size="xs" variant="white" color="orange.9" onClick={() => openLogin()}>
+              <Button size="xs" onClick={() => openLogin()}>
                 Log in 🔐
               </Button>
             )}
@@ -149,7 +149,7 @@ export default function App() {
         {renderMainContent()}
       </AppShell.Main>
 
-      <AppShell.Footer bg="white" style={{ borderTop: "2px solid var(--mantine-color-orange-2)" }}>
+      <AppShell.Footer bg="dark.9" style={{ borderTop: "1px solid var(--mantine-color-dark-6)" }}>
         <Group h="100%" px="sm" grow gap="0">
           {PAGES.map((page, index) => (
             <UnstyledButton
@@ -161,7 +161,7 @@ export default function App() {
                 alignItems: "center",
                 justifyContent: "center",
                 height: "100%",
-                color: activeIndex === index ? "var(--mantine-color-orange-7)" : "var(--mantine-color-gray-5)",
+                color: activeIndex === index ? "var(--mantine-color-yellow-4)" : "var(--mantine-color-dark-2)",
                 transition: "color 0.2s ease",
               }}
             >

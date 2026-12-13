@@ -98,7 +98,7 @@ function CreateLoginModal({ opened, onClose, onSwitchToLogin, onCreated }: Creat
       onClose={onClose}
       centered
       radius="md"
-      title={<Text fw={800} size="lg" c="violet.9">🆕 Create login</Text>}
+      title={<Text fw={800} size="lg">🆕 Create login</Text>}
     >
       <form onSubmit={handleSubmit} noValidate>
         <Stack gap="sm">
@@ -149,7 +149,7 @@ function CreateLoginModal({ opened, onClose, onSwitchToLogin, onCreated }: Creat
             autoComplete="off"
           />
 
-          <Button type="submit" color="violet" loading={loading} mt="xs">
+          <Button type="submit" loading={loading} mt="xs">
             Create account ➕
           </Button>
 

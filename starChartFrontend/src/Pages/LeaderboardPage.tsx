@@ -18,13 +18,13 @@ function LeaderboardPage() {
 
   return (
     <Stack h="100%">
-      <Title order={2} c="violet.9">🏆 Leaderboard</Title>
+      <Title order={2}>🏆 Leaderboard</Title>
 
       <SegmentedControl
         value={filter}
         onChange={(value) => setFilter(value as "all" | KeyStage)}
         data={FILTERS}
-        color="violet"
+        color="yellow"
         fullWidth
       />
 
@@ -39,7 +39,7 @@ function LeaderboardPage() {
 
               {/* Rank, name and key stage */}
               <Group gap="sm">
-                <Badge color={index === 0 ? "yellow" : "gray"} variant="filled" circle>
+                <Badge color={index === 0 ? "yellow" : "dark.4"} variant="filled" circle>
                   {index + 1}
                 </Badge>
                 <div>
@@ -50,7 +50,7 @@ function LeaderboardPage() {
 
               {/* Earned across all classes, used for the ranking */}
               <Stack gap={0} align="flex-end">
-                <Text fw={700} c="violet.7">⭐ {student.earned_stars}</Text>
+                <Text fw={700} c="yellow.4">⭐ {student.earned_stars}</Text>
                 <Text size="xs" c="dimmed">Earned</Text>
               </Stack>
 
@@ -62,8 +62,8 @@ function LeaderboardPage() {
                 const balance = student.balances[value] ?? 0;
                 return (
                   <Group key={value} gap={4} wrap="nowrap" justify="space-between">
-                    <Text size="xs" c={balance === 0 ? "dimmed" : "gray.7"}>{label}</Text>
-                    <Text size="xs" fw={700} c={balance === 0 ? "dimmed" : "orange.8"}>{balance}</Text>
+                    <Text size="xs" c={balance === 0 ? "dark.3" : "dark.1"}>{label}</Text>
+                    <Text size="xs" fw={700} c={balance === 0 ? "dark.3" : "dark.0"}>{balance}</Text>
                   </Group>
                 );
               })}

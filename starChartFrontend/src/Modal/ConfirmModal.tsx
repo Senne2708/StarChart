@@ -45,7 +45,7 @@ function ConfirmModal({ opened, title, children, confirmLabel, onConfirm, onClos
       onClose={loading ? () => {} : onClose}
       centered
       radius="md"
-      title={<Text fw={800} size="lg" c="red.8">{title}</Text>}
+      title={<Text fw={800} size="lg" c="red.4">{title}</Text>}
     >
       <Stack gap="sm">
         {error && <Alert color="red" variant="light">{error}</Alert>}

@@ -53,11 +53,11 @@ function StudentPage() {
 
   return (
     <Stack h="100%">
-      <Title order={2} c="violet.9">🧑‍🎓 Manage Students</Title>
+      <Title order={2}>🧑‍🎓 Manage Students</Title>
 
-      {/* Add Student Form */}
-      <Paper shadow="sm" p="md" radius="md" withBorder bg="violet.0">
-        <Title order={4} mb="sm" c="violet.9">✨ Add New Student</Title>
+      {/* Add Student Form: a shade lighter than the cards below, so it stands out */}
+      <Paper shadow="sm" p="md" radius="md" withBorder bg="dark.6">
+        <Title order={4} mb="sm">✨ Add New Student</Title>
         <form onSubmit={handleAddStudent}>
           {formError && <Alert color="red" variant="light" mb="sm">{formError}</Alert>}
           {!username && <Alert color="orange" variant="light" mb="sm">Log in to add students.</Alert>}
@@ -82,7 +82,7 @@ function StudentPage() {
               />
             </Grid.Col>
             <Grid.Col span={{ base: 12, sm: 2 }}>
-              <Button type="submit" fullWidth color="violet" loading={loading} disabled={!canSubmit}>
+              <Button type="submit" fullWidth loading={loading} disabled={!canSubmit}>
                 Add ➕
               </Button>
             </Grid.Col>
@@ -91,7 +91,7 @@ function StudentPage() {
       </Paper>
 
       {/* Student List/Grid */}
-      <Title order={4} mt="md" c="gray.7">📋 Current Students</Title>
+      <Title order={4} mt="md" c="dark.1">📋 Current Students</Title>
       {sortedStudents.length === 0 && (
         <Text c="dimmed" ta="center">No students yet 🎓</Text>
       )}
@@ -105,7 +105,7 @@ function StudentPage() {
                   <Text size="sm" c="dimmed">📚 Key Stage: {student.ks.toUpperCase()}</Text>
                 </div>
                 <Group gap="xs">
-                  <Text fw={700} c="violet.7" title="Stars earned across all classes">⭐ {student.earned_stars}</Text>
+                  <Text fw={700} c="yellow.4" title="Stars earned across all classes">⭐ {student.earned_stars}</Text>
                   <ActionIcon
                     variant="subtle"
                     color="red"

@@ -80,7 +80,7 @@ function LoginModal({ opened, onClose, onSwitchToCreate, initialUsername = "", n
       onClose={onClose}
       centered
       radius="md"
-      title={<Text fw={800} size="lg" c="violet.9">🔑 Log in</Text>}
+      title={<Text fw={800} size="lg">🔑 Log in</Text>}
     >
       <form onSubmit={handleSubmit}>
         <Stack gap="sm">
@@ -106,7 +106,7 @@ function LoginModal({ opened, onClose, onSwitchToCreate, initialUsername = "", n
             data-autofocus={initialUsername ? true : undefined}
           />
 
-          <Button type="submit" color="violet" loading={loading} disabled={!canSubmit} mt="xs">
+          <Button type="submit" loading={loading} disabled={!canSubmit} mt="xs">
             Log in 🔓
           </Button>
 

@@ -32,9 +32,9 @@ const MAX_REASON_LENGTH = 200;
 const MAX_STARS_AT_ONCE = 100;
 
 const KIND_UI: Record<ActivityKind, { label: string; placeholder: string; button: string; color: string }> = {
-  reward: { label: "Reason", placeholder: "e.g. Great homework", button: "Award ⭐", color: "violet" },
+  reward: { label: "Reason", placeholder: "e.g. Great homework", button: "Award ⭐", color: "yellow" },
   take_away: { label: "Reason", placeholder: "e.g. Late to class", button: "Take away ➖", color: "red" },
-  cash_in: { label: "Reward", placeholder: "e.g. Homework pass", button: "Cash in 🎁", color: "orange" },
+  cash_in: { label: "Reward", placeholder: "e.g. Homework pass", button: "Cash in 🎁", color: "teal" },
 };
 
 function starsText(count: number): string {
@@ -137,7 +137,7 @@ function StarsModal({ opened, onClose }: StarsModalProps) {
       onClose={onClose}
       centered
       radius="md"
-      title={<Text fw={800} size="lg" c="violet.9">⭐ Give stars</Text>}
+      title={<Text fw={800} size="lg">⭐ Give stars</Text>}
     >
       <form onSubmit={handleSubmit}>
         <Stack gap="sm">
@@ -150,7 +150,7 @@ function StarsModal({ opened, onClose }: StarsModalProps) {
             value={keyStage}
             onChange={(value) => setKeyStage(value as KeyStageFilter)}
             data={KEY_STAGE_FILTERS}
-            color="violet"
+            color="yellow"
             fullWidth
           />
 
