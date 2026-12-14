@@ -4,7 +4,6 @@ import { Paper, Text, Group, Stack, SegmentedControl, Title, Badge, SimpleGrid }
 import { leaderboardAtom, leaderboardFilterAtom } from "../atoms";
 import { SUBJECTS } from "../api/subjects";
 import type { KeyStage } from "../api/protocol";
-
 const FILTERS: { label: string; value: "all" | KeyStage }[] = [
   { label: "All", value: "all" },
   { label: "KS3", value: "ks3" },
@@ -15,6 +14,11 @@ function LeaderboardPage() {
   // Already filtered by key stage and ranked by earned stars
   const students = useAtomValue(leaderboardAtom);
   const [filter, setFilter] = useAtom(leaderboardFilterAtom);
+
+  const TotalBalance = (balance: Record<string, number>): number => {
+    return Object.values(balance).reduce((sum, value) => sum + value, 0);
+  }
+
 
   return (
     <Stack h="100%">
@@ -49,10 +53,16 @@ function LeaderboardPage() {
               </Group>
 
               {/* Earned across all classes, used for the ranking */}
-              <Stack gap={0} align="flex-end">
-                <Text fw={700} c="yellow.4">⭐ {student.earned_stars}</Text>
-                <Text size="xs" c="dimmed">Earned</Text>
-              </Stack>
+              <Group>
+                <Stack gap={0} align="flex-end">
+                  <Text fw={700} c="yellow.4">💰 {TotalBalance(student.balances)}</Text>
+                  <Text size="xs" c="dimmed">balance</Text>
+                </Stack>
+                <Stack gap={0} align="flex-end">
+                  <Text fw={700} c="yellow.4">⭐ {student.earned_stars}</Text>
+                  <Text size="xs" c="dimmed">Earned</Text>
+                </Stack>
+              </Group>
 
             </Group>
 
